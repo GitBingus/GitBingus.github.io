@@ -5,42 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bingus</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap">
-<link rel="stylesheet" href="styles.css">
+<style>
+  :root { --bg: #f3f4f8; --text: #171a2b; --link: #0000aa; --line: #c9ccda; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12142a; --text: #e8e9f2; --link: #8fd8ff; --line: #353957; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Header styled like a VGA text-mode screen */
+  header { background: #0000aa; color: #fff; padding: 4rem 0 3rem; }
+  h1, h2 { font-family: "VT323", monospace; font-weight: 400; line-height: 1; }
+  h1 { font-size: clamp(3rem, 12vw, 5.5rem); margin: 0 0 1rem; }
+  h1::after { content: "_"; color: #ffff55; animation: blink 1s steps(1) infinite; }
+  header p { max-width: 34rem; margin: 0; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { h1::after { animation: none; } }
+
+  h2 { font-size: 2.25rem; margin: 3rem 0 0.5rem; }
+  article { border-top: 1px solid var(--line); padding: 1.25rem 0; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  article p { margin: 0.4rem 0; }
+  img { max-width: 100%; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  footer { padding-top: 0; padding-bottom: 3rem; }
+</style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <h1>George Dawson</h1>
-    <p>I'm a computer science student in Bristol who likes building things from the ground up.</p>
-  </div>
-</header>
-
-<main class="wrap">
-  <h2>Projects</h2>
-
-  <article>
-    <h3>OS2</h3>
-    <p>A 32-bit x86 hobby operating system written in C and NASM. It boots with GRUB, runs in QEMU and has interrupt handling, a keyboard driver, paging and a shell.</p>
-    <!-- Add a screenshot: <img src="os2.png" alt="OS2 running in QEMU"> -->
-    <a href="https://github.com/GitBingus/OS2">View OS2 on GitHub</a>
-  </article>
-
-  <article>
-    <h3>PyTunes</h3>
-    <p>A desktop music player written in Python, with a CustomTkinter interface, pygame playback and a seek bar you can click or drag.</p>
-    <!-- Add a screenshot: <img src="pytunes.png" alt="The PyTunes player window"> -->
-    <a href="https://github.com/GitBingus/PyTunes">View PyTunes on GitHub</a>
-  </article>
-
-  <h2>Skills</h2>
-  <p>C, NASM assembly, Python and Git.</p>
-</main>
-
-<footer class="wrap">
-  <h2>Get in touch</h2>
-  <p>Email me at <a href="mailto:georgestephendawson@gmail.com">georgestephendawson@gmail.com</a> or find me on <a href="https://github.com/GitBingus">GitHub</a>.</p>
-</footer>
-
+    
+    <header>
+        <div class="wrap">
+            <h1>George Dawson</h1>
+            <p>I'm a computer science student in Bristol who likes building things from the ground up.</p>
+        </div>
+    </header>
+    
+    <main class="wrap">
+        <h2>Projects</h2>
+        
+        <article>
+            <h3>OS2</h3>
+            <p>A 32-bit x86 hobby operating system written in C and NASM. It boots with GRUB, runs in QEMU and has interrupt handling, a keyboard driver, paging and a shell.</p>
+            <!-- Add a screenshot: <img src="os2.png" alt="OS2 running in QEMU"> -->
+            <a href="https://github.com/GitBingus/OS2">View OS2 on GitHub</a>
+        </article>
+        
+        <article>
+            <h3>PyTunes</h3>
+            <p>A desktop music player written in Python, with a CustomTkinter interface, pygame playback and a seek bar you can click or drag.</p>
+            <!-- Add a screenshot: <img src="pytunes.png" alt="The PyTunes player window"> -->
+            <a href="https://github.com/GitBingus/PyTunes">View PyTunes on GitHub</a>
+        </article>
+        
+        <h2>Skills</h2>
+        <p>C, NASM assembly, Python and Git.</p>
+    </main>
+    
+    <footer class="wrap">
+        <h2>Get in touch</h2>
+        <p>Email me at <a href="mailto:georgestephendawson@gmail.com">georgestephendawson@gmail.com</a> or find me on <a href="https://github.com/GitBingus">GitHub</a>.</p>
+    </footer>
+    
 </body>
 </html>
