@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bingus</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap">
-<link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bingus</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            if (saved) document.documentElement.dataset.theme = saved;
+        } catch {}
+    </script>
 </head>
 <body>
     <header>
         <div class="wrap">
+            <button id="theme-toggle" type="button">Switch theme</button>
             <h1>George Dawson</h1>
             <p>I'm a computer science student in Bristol who likes building things from the ground up.</p>
         </div>
@@ -21,25 +28,35 @@
         <article>
             <h3>OS2</h3>
             <p>A 32-bit x86 hobby operating system written in C and NASM. It boots with GRUB, runs in QEMU and has interrupt handling, a keyboard driver, paging and a shell.</p>
-            <!-- Add a screenshot: <img src="os2.png" alt="OS2 running in QEMU"> -->
+            <img src="imgs/os2.png" alt="OS2 running in QEMU">
             <a href="https://github.com/GitBingus/OS2">View OS2 on GitHub</a>
         </article>
         
         <article>
             <h3>PyTunes</h3>
             <p>A desktop music player written in Python, with a CustomTkinter interface, pygame playback and a seek bar you can click or drag.</p>
-            <!-- Add a screenshot: <img src="pytunes.png" alt="The PyTunes player window"> -->
+            <img src="imgs/PyTunes.png" alt="The PyTunes player window">
             <a href="https://github.com/GitBingus/PyTunes">View PyTunes on GitHub</a>
         </article>
         
         <h2>Skills</h2>
         <p>C, NASM assembly, Python and Git.</p>
     </main>
-    
+    <script>
+        document.getElementById("theme-toggle").addEventListener("click", () => {
+            const root = document.documentElement;
+            const isDark = root.dataset.theme
+            ? root.dataset.theme === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+            const next = isDark ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch {}
+        });
+    </script>
     <footer class="wrap">
         <h2>Get in touch</h2>
         <p>Email me at <a href="mailto:georgestephendawson@gmail.com">georgestephendawson@gmail.com</a> or find me on <a href="https://github.com/GitBingus">GitHub</a>.</p>
+        <p>Also find me on <a href="https://linkedin.com/in/george-dawson-8b0050285/">LinkedIn</a></p>
     </footer>
-    
 </body>
 </html>

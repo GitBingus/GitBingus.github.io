@@ -1,113 +1,118 @@
 :root {
-  --bg: #f3f4f8;
-  --text: #171a2b;
-  --link: #0000aa;
-  --line: #c9ccda;
-  color-scheme: light;
+	color-scheme: light dark;
+	--bg: light-dark(#f3f4f8, #12142a);
+	--text: light-dark(#171a2b, #e8e9f2);
+	--link: light-dark(#0000aa, #8fd8ff);
+	--line: light-dark(#c9ccda, #353957);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12142a;
-    --text: #e8e9f2;
-    --link: #8fd8ff;
-    --line: #353957;
-    color-scheme: dark;
-  }
+#theme-toggle {
+	float: right;
+	background: transparent;
+	color: #fff;
+	border: 1px solid #fff;
+	padding: 0.4rem 0.8rem;
+	font: inherit;
+	cursor: pointer;
 }
 
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 1.05rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 1.05rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
 }
 
 .wrap {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 0 1.25rem;
 }
 
 /* Header styled like a VGA text-mode screen */
 header {
-  background: #0000aa;
-  color: #fff;
-  padding: 4rem 0 3rem;
+	background: #0000aa;
+	color: #fff;
+	padding: 4rem 0 3rem;
 }
 
 h1,
 h2 {
-  font-family: "VT323", monospace;
-  font-weight: 400;
-  line-height: 1;
+	font-family: "VT323", monospace;
+	font-weight: 400;
+	line-height: 1;
 }
 
 h1 {
-  font-size: clamp(3rem, 12vw, 5.5rem);
-  margin: 0 0 1rem;
+	font-size: clamp(3rem, 12vw, 5.5rem);
+	margin: 0 0 1rem;
 }
 
 h1::after {
-  content: "_";
-  color: #ffff55;
-  animation: blink 1s steps(1) infinite;
+	content: "_";
+	color: #ffff55;
+	animation: blink 1s steps(1) infinite;
 }
 
 header p {
-  max-width: 34rem;
-  margin: 0;
+	max-width: 34rem;
+	margin: 0;
 }
 
 @keyframes blink {
-  50% {
-    opacity: 0;
-  }
+	50% {
+		opacity: 0;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  h1::after {
-    animation: none;
-  }
+	h1::after {
+		animation: none;
+	}
 }
 
 h2 {
-  font-size: 2.25rem;
-  margin: 3rem 0 0.5rem;
+	font-size: 2.25rem;
+	margin: 3rem 0 0.5rem;
 }
 
 article {
-  border-top: 1px solid var(--line);
-  padding: 1.25rem 0;
+	border-top: 1px solid var(--line);
+	padding: 1.25rem 0;
 }
 
 h3 {
-  margin: 0;
-  font-size: 1.2rem;
+	margin: 0;
+	font-size: 1.2rem;
 }
 
 article p {
-  margin: 0.4rem 0;
+	margin: 0.4rem 0;
 }
 
-img {
-  max-width: 100%;
+img { 
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0.75rem 0;
 }
 
 a {
-  color: var(--link);
+	color: var(--link);
 }
 
 a:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
 }
 
 footer {
-  padding-top: 0;
-  padding-bottom: 3rem;
+	padding-top: 0;
+	padding-bottom: 3rem;
 }
